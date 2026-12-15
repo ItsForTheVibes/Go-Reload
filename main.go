@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -34,4 +35,13 @@ func main() {
 		fmt.Fprintln(os.Stderr, "Error:", err)
 		os.Exit(1)
 	}
+}
+
+// Capitalize puts the first letter in uppercase and the rest in lowercase.
+// Used by the (cap) marker.
+func capitalize(word string) string {
+	if word == "" {
+		return word // an empty word would crash on word[:1]
+	}
+	return strings.ToUpper(word[:1]) + strings.ToLower(word[1:])
 }
