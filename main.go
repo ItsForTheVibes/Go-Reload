@@ -26,8 +26,8 @@ func main() {
 		os.Exit(1)
 	}
 
-	// 4. Turn the bytes into text (the correction will go here later)
-	result := string(data)
+	// 4. Correct the text
+	result := processText(string(data))
 
 	// 5. Write the output file
 	err = os.WriteFile(os.Args[2], []byte(result), 0644)
