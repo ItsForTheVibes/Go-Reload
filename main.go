@@ -37,8 +37,8 @@ func main() {
 	}
 }
 
-// Capitalize puts the first letter in uppercase and the rest in lowercase.
-// Used by the (cap) marker.
+// Capitalize first letter of a word
+// (cap)
 func capitalize(word string) string {
 	if word == "" {
 		return word // an empty word would crash on word[:1]
