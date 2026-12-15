@@ -3,10 +3,35 @@ package main
 import (
 	"fmt"
 	"os"
-	"path/filepath"
-	"strings"
 )
 
 func main() {
+	// 1. Check that exactly 2 file names were given
+	if len(os.Args) != 3 {
+		fmt.Fprintln(os.Stderr, "Usage: go run . <input> <output>")
+		os.Exit(1)
+	}
 
+	// 2. Refuse to use the same file for input and output
+	if os.Args[1] == os.Args[2] {
+		fmt.Fprintln(os.Stderr, "Error: input and output must be different files")
+		os.Exit(1)
+	}
+
+	// 3. Read the input file
+	data, err := os.ReadFile(os.Args[1])
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "Error:", err)
+		os.Exit(1)
+	}
+
+	// 4. Turn the bytes into text (the correction will go here later)
+	result := string(data)
+
+	// 5. Write the output file
+	err = os.WriteFile(os.Args[2], []byte(result), 0644)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "Error:", err)
+		os.Exit(1)
+	}
 }
