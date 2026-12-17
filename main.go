@@ -59,5 +59,49 @@ func processText(text string) string {
 // processLine corrects one line.
 func processLine(line string) string {
 	words := strings.Fields(line)
+	words = applyMarkers(words)
 	return strings.Join(words, " ")
+}
+
+// applyMarkers runs the markers on the words before them, then removes the markers.
+func applyMarkers(words []string) []string {
+	var result []string
+	for _, word := range words {
+		name := markerName(word)
+		if name == "" {
+			result = append(result, word)
+			continue
+		}
+		if len(result) > 0 {
+			last := len(result) - 1
+			result[last] = changeCase(result[last], name)
+		}
+	}
+	return result
+}
+
+// markerName returns the name of a marker like "(up)", or "" if word is not a marker.
+func markerName(word string) string {
+	if !strings.HasPrefix(word, "(") || !strings.HasSuffix(word, ")") {
+		return ""
+	}
+	name := strings.TrimSuffix(strings.TrimPrefix(word, "("), ")")
+	switch name {
+	case "up", "low", "cap":
+		return name
+	}
+	return ""
+}
+
+// changeCase applies up, low or cap to one word.
+func changeCase(word, name string) string {
+	switch name {
+	case "up":
+		return strings.ToUpper(word)
+	case "low":
+		return strings.ToLower(word)
+	case "cap":
+		return capitalize(word)
+	}
+	return word
 }

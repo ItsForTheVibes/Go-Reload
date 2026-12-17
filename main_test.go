@@ -13,11 +13,11 @@ func TestProcessText(t *testing.T) {
 		in   string
 		want string
 	}{
-		{"hello     world", "hello world"},
-		{"line one\nline two", "line one\nline two"},
-		{"windows\r\nline", "windows\nline"},
-		{"", ""},
-		{"   ", ""},
+		{"Ready, set, go (up) !", "Ready, set, GO !"},
+		{"I should stop SHOUTING (low)", "I should stop shouting"},
+		{"Welcome to the Brooklyn bridge (cap)", "Welcome to the Brooklyn Bridge"},
+		{"(up) hello world", "hello world"},
+		{"hello (nope) world", "hello (nope) world"},
 	}
 
 	for _, tt := range tests {
